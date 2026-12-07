@@ -41,7 +41,7 @@ object RetrieveItsaPenaltiesFixture {
       periodOfComplianceAchievement = Some("2025-11-30")
     )
 
-  val totalisationsmodel: Totalisations =
+  val totalisationsModel: Totalisations =
     Totalisations(
       lateSubmissionPenaltyTotalValue = 200,
       penalisedPrincipalTotal = 2000,
@@ -49,7 +49,7 @@ object RetrieveItsaPenaltiesFixture {
       latePaymentPenaltyEstimateTotal = 15.26
     )
 
-  val timeToPaymodel: TimeToPay =
+  val timeToPayModel: TimeToPay =
     TimeToPay(
       startDate = "2024-12-15",
       endDate = "2025-06-15"
@@ -67,6 +67,12 @@ object RetrieveItsaPenaltiesFixture {
       parentChargeIndicator = Some(true),
       startDate = Some("2024-12-15"),
       endDate = Some("2025-06-15")
+    )
+
+  val informalStandoverDatesModel: InformalStandoverDates =
+    InformalStandoverDates(
+      startDate = Some("2025-01-15"),
+      endDate = Some("2025-03-15")
     )
 
   val appealInformationModel: AppealInformation =
@@ -87,9 +93,7 @@ object RetrieveItsaPenaltiesFixture {
       penaltyExpiryDate = "2026-11-14",
       expiryReason = Some(ExpiryReason.`submission-frequency-change`),
       communicationsDate = Some("2024-11-15"),
-      lateSubmissions = Some(
-        Seq(lateSubmissionsModel)
-      ),
+      lateSubmissions = Some(Seq(lateSubmissionsModel)),
       appealInformation = Some(Seq(appealInformationModel)),
       chargeReference = Some("XP001286394838"),
       chargeAmount = Some(543.29),
@@ -129,30 +133,23 @@ object RetrieveItsaPenaltiesFixture {
       principalChargeBillingFrom = "2024-07-01",
       principalChargeBillingTo = "2024-09-30",
       principalChargeDueDate = "2024-11-07",
-      parentChargeFormalStandover = Some(true),
-      parentChargeInformalStandover = Some(false),
-      penaltyChargeInformalStandover = Some(false),
+      parentChargeFormalStandoverAmount = Some(1001.45),
+      parentChargeInformalStandoverAmount = Some(99.99),
+      penaltyChargeInformalStandoverAmount = Some(10.01),
+      informalStandoverDates = Some(Seq(informalStandoverDatesModel)),
       principalChargeLatestClearing = Some("2025-02-15"),
-      timeToPay = Some(
-        Seq(timeToPaymodel)
-      ),
+      timeToPay = Some(Seq(timeToPayModel)),
       timeToPayForPenaltyCharges = Some(timeToPayForPenaltyChargesModel),
       timeToPayForParentCharges = Some(timeToPayForParentChargesModel)
     )
 
   val latePaymentPenaltyModel: LatePaymentPenalty =
-    LatePaymentPenalty(
-      details = Some(
-        Seq(latePaymentPenaltyDetailModel)
-      )
-    )
+    LatePaymentPenalty(details = Some(Seq(latePaymentPenaltyDetailModel)))
 
   val responseModel: RetrieveItsaPenaltiesResponse =
     RetrieveItsaPenaltiesResponse(
-      totalisations = Some(totalisationsmodel),
-      lateSubmissionPenalty = Some(
-        lateSubmissionPenaltyModel
-      ),
+      totalisations = Some(totalisationsModel),
+      lateSubmissionPenalty = Some(lateSubmissionPenaltyModel),
       latePaymentPenalty = Some(latePaymentPenaltyModel)
     )
 
@@ -252,9 +249,15 @@ object RetrieveItsaPenaltiesFixture {
       |            "principalChargeBillingFrom": "2024-07-01",
       |            "principalChargeBillingTo": "2024-09-30",
       |            "principalChargeDueDate": "2024-11-07",
-      |            "parentFormalStandover": true,
-      |            "parentInformalStandover": false,
-      |            "penaltyInformalStandover": false,
+      |            "parentFormalStandover": 1001.45,
+      |            "parentInformalStandover": 99.99,
+      |            "penaltyInformalStandover": 10.01,
+      |            "informalStandoverDates": [
+      |              {
+      |                "informalStandoverStartDate": "2025-01-15",
+      |                "informalStandoverEndDate": "2025-03-15"
+      |              }
+      |            ],
       |            "principalChargeLatestClearing": "2025-02-15",
       |            "timeToPay": [
       |              {
@@ -275,7 +278,7 @@ object RetrieveItsaPenaltiesFixture {
       |    }
       |  }
       |}
-      |""".stripMargin
+    """.stripMargin
   )
 
   val mtdJson: JsValue = Json.parse(
@@ -365,9 +368,15 @@ object RetrieveItsaPenaltiesFixture {
       |        "principalChargeBillingFrom": "2024-07-01",
       |        "principalChargeBillingTo": "2024-09-30",
       |        "principalChargeDueDate": "2024-11-07",
-      |        "parentChargeFormalStandover": true,
-      |        "parentChargeInformalStandover": false,
-      |        "penaltyChargeInformalStandover": false,
+      |        "parentChargeFormalStandoverAmount": 1001.45,
+      |        "parentChargeInformalStandoverAmount": 99.99,
+      |        "penaltyChargeInformalStandoverAmount": 10.01,
+      |        "informalStandoverDates": [
+      |          {
+      |            "startDate": "2025-01-15",
+      |            "endDate": "2025-03-15"
+      |          }
+      |        ],
       |        "principalChargeLatestClearing": "2025-02-15",
       |        "timeToPay": [
       |          {
@@ -376,20 +385,20 @@ object RetrieveItsaPenaltiesFixture {
       |          }
       |        ],
       |        "timeToPayForPenaltyCharges": {
-      |		       "penaltyChargeIndicator": true,
+      |          "penaltyChargeIndicator": true,
       |          "startDate": "2024-12-15",
       |          "endDate": "2025-06-15"
-      |		     },
-      |		     "timeToPayForParentCharges": {
+      |        },
+      |        "timeToPayForParentCharges": {
       |          "parentChargeIndicator": true,
       |          "startDate": "2024-12-15",
       |          "endDate": "2025-06-15"
-      |		     }
+      |        }
       |      }
       |    ]
       |  }
       |}
-      |""".stripMargin
+    """.stripMargin
   )
 
 }

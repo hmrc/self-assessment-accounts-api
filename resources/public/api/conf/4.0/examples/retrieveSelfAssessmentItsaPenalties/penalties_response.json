@@ -116,9 +116,15 @@
         "principalChargeBillingTo": "2024-09-30",
         "principalChargeDueDate": "2024-11-07",
         {{#if (enabled 'r23_penalties_docs')}}
-        "parentChargeFormalStandover": true,
-        "parentChargeInformalStandover": false,
-        "penaltyChargeInformalStandover": false,
+        "parentChargeFormalStandoverAmount": 1001.45,
+        "parentChargeInformalStandoverAmount": 99.99,
+        "penaltyChargeInformalStandoverAmount": 10.01,
+        "informalStandoverDates": [
+          {
+            "startDate": "2025-01-15",
+            "endDate": "2025-03-15"
+          }
+        ],
         {{/if}}
         "principalChargeLatestClearing": "2025-02-15",
         "timeToPay": [

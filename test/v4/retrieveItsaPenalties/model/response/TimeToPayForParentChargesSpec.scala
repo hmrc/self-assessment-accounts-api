@@ -17,7 +17,7 @@
 package v4.retrieveItsaPenalties.model.response
 
 import api.utils.UnitSpec
-import play.api.libs.json.{JsValue, Json}
+import play.api.libs.json.*
 import v4.retrieveItsaPenalties.model.response.RetrieveItsaPenaltiesFixture.timeToPayForParentChargesModel
 
 class TimeToPayForParentChargesSpec extends UnitSpec {
@@ -29,7 +29,7 @@ class TimeToPayForParentChargesSpec extends UnitSpec {
       |  "ttpStartDateForParent": "2024-12-15",
       |  "ttpEndDateForParent": "2025-06-15"
       |}
-      |""".stripMargin
+    """.stripMargin
   )
 
   val mtdJson: JsValue = Json.parse(
@@ -39,16 +39,23 @@ class TimeToPayForParentChargesSpec extends UnitSpec {
       |  "startDate": "2024-12-15",
       |  "endDate": "2025-06-15"
       |}
-      |""".stripMargin
+    """.stripMargin
   )
 
   "TimeToPayForParentCharges" should {
-
     "successfully read from valid json" in {
       downstreamJson.as[TimeToPayForParentCharges] shouldBe timeToPayForParentChargesModel
     }
 
-    "write to json" in {
+    "successfully read from empty json" in {
+      JsObject.empty.as[TimeToPayForParentCharges] shouldBe TimeToPayForParentCharges.empty
+    }
+
+    "fail to read from invalid json" in {
+      Json.parse("""{"ttpForParent": 1}""").validate[TimeToPayForParentCharges] shouldBe a[JsError]
+    }
+
+    "successfully write to valid json" in {
       Json.toJson(timeToPayForParentChargesModel) shouldBe mtdJson
     }
   }
