@@ -16,6 +16,7 @@
 
 package v4.retrieveItsaPenalties.model.response
 
+import api.utils.JsonUtils
 import play.api.libs.json.*
 
 case class LatePaymentPenaltyDetail(
@@ -43,16 +44,17 @@ case class LatePaymentPenaltyDetail(
     principalChargeBillingFrom: String,
     principalChargeBillingTo: String,
     principalChargeDueDate: String,
-    parentChargeFormalStandover: Option[Boolean],
-    parentChargeInformalStandover: Option[Boolean],
-    penaltyChargeInformalStandover: Option[Boolean],
+    parentChargeFormalStandoverAmount: Option[BigDecimal],
+    parentChargeInformalStandoverAmount: Option[BigDecimal],
+    penaltyChargeInformalStandoverAmount: Option[BigDecimal],
+    informalStandoverDates: Option[Seq[InformalStandoverDates]],
     principalChargeLatestClearing: Option[String],
     timeToPay: Option[Seq[TimeToPay]],
     timeToPayForPenaltyCharges: Option[TimeToPayForPenaltyCharges],
     timeToPayForParentCharges: Option[TimeToPayForParentCharges]
 )
 
-object LatePaymentPenaltyDetail {
+object LatePaymentPenaltyDetail extends JsonUtils {
 
   implicit val reads: Reads[LatePaymentPenaltyDetail] = for {
     principalChargeReference                       <- (JsPath \ "principalChargeReference").read[String]
@@ -79,17 +81,14 @@ object LatePaymentPenaltyDetail {
     principalChargeBillingFrom                     <- (JsPath \ "principalChargeBillingFrom").read[String]
     principalChargeBillingTo                       <- (JsPath \ "principalChargeBillingTo").read[String]
     principalChargeDueDate                         <- (JsPath \ "principalChargeDueDate").read[String]
-    parentChargeFormalStandover                    <- (JsPath \ "parentFormalStandover").readNullable[Boolean]
-    parentChargeInformalStandover                  <- (JsPath \ "parentInformalStandover").readNullable[Boolean]
-    penaltyChargeInformalStandover                 <- (JsPath \ "penaltyInformalStandover").readNullable[Boolean]
+    parentChargeFormalStandoverAmount              <- (JsPath \ "parentFormalStandover").readNullable[BigDecimal]
+    parentChargeInformalStandoverAmount            <- (JsPath \ "parentInformalStandover").readNullable[BigDecimal]
+    penaltyChargeInformalStandoverAmount           <- (JsPath \ "penaltyInformalStandover").readNullable[BigDecimal]
+    informalStandoverDates                         <- (JsPath \ "informalStandoverDates").readNullable[Seq[InformalStandoverDates]].mapEmptySeqToNone
     principalChargeLatestClearing                  <- (JsPath \ "principalChargeLatestClearing").readNullable[String]
     timeToPay                                      <- (JsPath \ "timeToPay").readNullable[Seq[TimeToPay]]
-    timeToPayForPenaltyChargesIndicator            <- (JsPath \ "ttpForPenalty").readNullable[Boolean]
-    timeToPayForPenaltyStartDate                   <- (JsPath \ "ttpStartDateForPenalty").readNullable[String]
-    timeToPayForPenaltyEndDate                     <- (JsPath \ "ttpEndDateForPenalty").readNullable[String]
-    timeToPayForParentChargesIndicator             <- (JsPath \ "ttpForParent").readNullable[Boolean]
-    timeToPayForParentStartDate                    <- (JsPath \ "ttpStartDateForParent").readNullable[String]
-    timeToPayForParentEndDate                      <- (JsPath \ "ttpEndDateForParent").readNullable[String]
+    timeToPayForPenaltyCharges <- JsPath.readNullable[TimeToPayForPenaltyCharges].mapEmptyModelToNone(TimeToPayForPenaltyCharges.empty)
+    timeToPayForParentCharges  <- JsPath.readNullable[TimeToPayForParentCharges].mapEmptyModelToNone(TimeToPayForParentCharges.empty)
   } yield {
     LatePaymentPenaltyDetail(
       principalChargeReference = principalChargeReference,
@@ -116,19 +115,14 @@ object LatePaymentPenaltyDetail {
       principalChargeBillingFrom = principalChargeBillingFrom,
       principalChargeBillingTo = principalChargeBillingTo,
       principalChargeDueDate = principalChargeDueDate,
-      parentChargeFormalStandover = parentChargeFormalStandover,
-      parentChargeInformalStandover = parentChargeInformalStandover,
-      penaltyChargeInformalStandover = penaltyChargeInformalStandover,
+      parentChargeFormalStandoverAmount = parentChargeFormalStandoverAmount,
+      parentChargeInformalStandoverAmount = parentChargeInformalStandoverAmount,
+      penaltyChargeInformalStandoverAmount = penaltyChargeInformalStandoverAmount,
+      informalStandoverDates = informalStandoverDates,
       principalChargeLatestClearing = principalChargeLatestClearing,
       timeToPay = timeToPay,
-      timeToPayForPenaltyCharges = (timeToPayForPenaltyChargesIndicator, timeToPayForPenaltyStartDate, timeToPayForPenaltyEndDate) match {
-        case (None, None, None) => None
-        case _ => Some(TimeToPayForPenaltyCharges(timeToPayForPenaltyChargesIndicator, timeToPayForPenaltyStartDate, timeToPayForPenaltyEndDate))
-      },
-      timeToPayForParentCharges = (timeToPayForParentChargesIndicator, timeToPayForParentStartDate, timeToPayForParentEndDate) match {
-        case (None, None, None) => None
-        case _ => Some(TimeToPayForParentCharges(timeToPayForParentChargesIndicator, timeToPayForParentStartDate, timeToPayForParentEndDate))
-      }
+      timeToPayForPenaltyCharges = timeToPayForPenaltyCharges,
+      timeToPayForParentCharges = timeToPayForParentCharges
     )
   }
 

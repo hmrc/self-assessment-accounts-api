@@ -18,44 +18,43 @@ package v4.retrieveItsaPenalties.model.response
 
 import api.utils.UnitSpec
 import play.api.libs.json.*
-import v4.retrieveItsaPenalties.model.response.RetrieveItsaPenaltiesFixture.totalisationsmodel
+import v4.retrieveItsaPenalties.model.response.RetrieveItsaPenaltiesFixture.totalisationsModel
 
 class TotalisationsSpec extends UnitSpec {
 
   val downstreamJson: JsValue = Json.parse(
     """
-        |{
-        |  "lspTotalValue": 200,
-        |  "penalisedPrincipalTotal": 2000,
-        |  "lppPostedTotal": 165.25,
-        |  "lppEstimatedTotal": 15.26
-        |}
-        |""".stripMargin
+      |{
+      |  "lspTotalValue": 200,
+      |  "penalisedPrincipalTotal": 2000,
+      |  "lppPostedTotal": 165.25,
+      |  "lppEstimatedTotal": 15.26
+      |}
+    """.stripMargin
   )
 
   val mtdJson: JsValue = Json.parse(
     """
-        |{
-        |  "lateSubmissionPenaltyTotalValue": 200,
-        |  "penalisedPrincipalTotal": 2000,
-        |  "latePaymentPenaltyPostedTotal": 165.25,
-        |  "latePaymentPenaltyEstimateTotal": 15.26
-        |}
-        |""".stripMargin
+      |{
+      |  "lateSubmissionPenaltyTotalValue": 200,
+      |  "penalisedPrincipalTotal": 2000,
+      |  "latePaymentPenaltyPostedTotal": 165.25,
+      |  "latePaymentPenaltyEstimateTotal": 15.26
+      |}
+    """.stripMargin
   )
 
   "Totalisations" should {
-
     "successfully read from valid json" in {
-      downstreamJson.as[Totalisations] shouldBe totalisationsmodel
+      downstreamJson.as[Totalisations] shouldBe totalisationsModel
     }
 
     "fail to read from invalid json" in {
       JsObject.empty.validate[Totalisations] shouldBe a[JsError]
     }
 
-    "write to json" in {
-      Json.toJson(totalisationsmodel) shouldBe mtdJson
+    "successfully write to valid json" in {
+      Json.toJson(totalisationsModel) shouldBe mtdJson
     }
   }
 

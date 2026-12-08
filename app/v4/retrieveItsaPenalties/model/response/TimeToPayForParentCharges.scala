@@ -27,6 +27,8 @@ case class TimeToPayForParentCharges(
 
 object TimeToPayForParentCharges {
 
+  val empty: TimeToPayForParentCharges = TimeToPayForParentCharges(None, None, None)
+
   implicit val reads: Reads[TimeToPayForParentCharges] = (
     (JsPath \ "ttpForParent").readNullable[Boolean] and
       (JsPath \ "ttpStartDateForParent").readNullable[String] and
