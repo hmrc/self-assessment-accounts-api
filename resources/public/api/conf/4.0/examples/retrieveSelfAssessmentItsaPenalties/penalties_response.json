@@ -12,6 +12,9 @@
       "periodOfComplianceAchievement": "2025-11-30",
       "regimeThreshold": 4,
       "penaltyChargeAmount": 0
+      {{#if (enabled 'r23_penalties_docs')}}
+      ,"penaltyChargeInformalStandover": true
+      {{/if}}
     },
     "details": [
       {
@@ -116,15 +119,8 @@
         "principalChargeBillingTo": "2024-09-30",
         "principalChargeDueDate": "2024-11-07",
         {{#if (enabled 'r23_penalties_docs')}}
-        "parentChargeFormalStandoverAmount": 1001.45,
-        "parentChargeInformalStandoverAmount": 99.99,
-        "penaltyChargeInformalStandoverAmount": 10.01,
-        "informalStandoverDates": [
-          {
-            "startDate": "2025-01-15",
-            "endDate": "2025-03-15"
-          }
-        ],
+        "parentChargeInformalStandover": true,
+        "penaltyChargeInformalStandover": true,
         {{/if}}
         "principalChargeLatestClearing": "2025-02-15",
         "timeToPay": [

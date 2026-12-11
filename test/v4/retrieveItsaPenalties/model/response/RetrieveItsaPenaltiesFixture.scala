@@ -38,7 +38,8 @@ object RetrieveItsaPenaltiesFixture {
       inactivePenaltyPoints = 12,
       regimeThreshold = 10,
       penaltyChargeAmount = 684.25,
-      periodOfComplianceAchievement = Some("2025-11-30")
+      periodOfComplianceAchievement = Some("2025-11-30"),
+      penaltyChargeInformalStandover = Some(true)
     )
 
   val totalisationsModel: Totalisations =
@@ -67,12 +68,6 @@ object RetrieveItsaPenaltiesFixture {
       parentChargeIndicator = Some(true),
       startDate = Some("2024-12-15"),
       endDate = Some("2025-06-15")
-    )
-
-  val informalStandoverDatesModel: InformalStandoverDates =
-    InformalStandoverDates(
-      startDate = Some("2025-01-15"),
-      endDate = Some("2025-03-15")
     )
 
   val appealInformationModel: AppealInformation =
@@ -133,10 +128,8 @@ object RetrieveItsaPenaltiesFixture {
       principalChargeBillingFrom = "2024-07-01",
       principalChargeBillingTo = "2024-09-30",
       principalChargeDueDate = "2024-11-07",
-      parentChargeFormalStandoverAmount = Some(1001.45),
-      parentChargeInformalStandoverAmount = Some(99.99),
-      penaltyChargeInformalStandoverAmount = Some(10.01),
-      informalStandoverDates = Some(Seq(informalStandoverDatesModel)),
+      parentChargeInformalStandover = Some(true),
+      penaltyChargeInformalStandover = Some(true),
       principalChargeLatestClearing = Some("2025-02-15"),
       timeToPay = Some(Seq(timeToPayModel)),
       timeToPayForPenaltyCharges = Some(timeToPayForPenaltyChargesModel),
@@ -171,7 +164,8 @@ object RetrieveItsaPenaltiesFixture {
       |          "inactivePenaltyPoints": 12,
       |          "pocAchievementDate": "2025-11-30",
       |          "regimeThreshold": 10,
-      |          "penaltyChargeAmount": 684.25
+      |          "penaltyChargeAmount": 684.25,
+      |          "lspInformalStandover": true
       |        },
       |        "lspDetails": [
       |          {
@@ -249,15 +243,8 @@ object RetrieveItsaPenaltiesFixture {
       |            "principalChargeBillingFrom": "2024-07-01",
       |            "principalChargeBillingTo": "2024-09-30",
       |            "principalChargeDueDate": "2024-11-07",
-      |            "parentFormalStandover": 1001.45,
-      |            "parentInformalStandover": 99.99,
-      |            "penaltyInformalStandover": 10.01,
-      |            "informalStandoverDates": [
-      |              {
-      |                "informalStandoverStartDate": "2025-01-15",
-      |                "informalStandoverEndDate": "2025-03-15"
-      |              }
-      |            ],
+      |            "parentInformalStandover": true,
+      |            "lppInformalStandover": true,
       |            "principalChargeLatestClearing": "2025-02-15",
       |            "timeToPay": [
       |              {
@@ -296,7 +283,8 @@ object RetrieveItsaPenaltiesFixture {
       |      "inactivePenaltyPoints": 12,
       |      "periodOfComplianceAchievement": "2025-11-30",
       |      "regimeThreshold": 10,
-      |      "penaltyChargeAmount": 684.25
+      |      "penaltyChargeAmount": 684.25,
+      |      "penaltyChargeInformalStandover": true
       |    },
       |    "details": [
       |      {
@@ -368,15 +356,8 @@ object RetrieveItsaPenaltiesFixture {
       |        "principalChargeBillingFrom": "2024-07-01",
       |        "principalChargeBillingTo": "2024-09-30",
       |        "principalChargeDueDate": "2024-11-07",
-      |        "parentChargeFormalStandoverAmount": 1001.45,
-      |        "parentChargeInformalStandoverAmount": 99.99,
-      |        "penaltyChargeInformalStandoverAmount": 10.01,
-      |        "informalStandoverDates": [
-      |          {
-      |            "startDate": "2025-01-15",
-      |            "endDate": "2025-03-15"
-      |          }
-      |        ],
+      |        "parentChargeInformalStandover": true,
+      |        "penaltyChargeInformalStandover": true,
       |        "principalChargeLatestClearing": "2025-02-15",
       |        "timeToPay": [
       |          {

@@ -44,10 +44,8 @@ case class LatePaymentPenaltyDetail(
     principalChargeBillingFrom: String,
     principalChargeBillingTo: String,
     principalChargeDueDate: String,
-    parentChargeFormalStandoverAmount: Option[BigDecimal],
-    parentChargeInformalStandoverAmount: Option[BigDecimal],
-    penaltyChargeInformalStandoverAmount: Option[BigDecimal],
-    informalStandoverDates: Option[Seq[InformalStandoverDates]],
+    parentChargeInformalStandover: Option[Boolean],
+    penaltyChargeInformalStandover: Option[Boolean],
     principalChargeLatestClearing: Option[String],
     timeToPay: Option[Seq[TimeToPay]],
     timeToPayForPenaltyCharges: Option[TimeToPayForPenaltyCharges],
@@ -81,10 +79,8 @@ object LatePaymentPenaltyDetail extends JsonUtils {
     principalChargeBillingFrom                     <- (JsPath \ "principalChargeBillingFrom").read[String]
     principalChargeBillingTo                       <- (JsPath \ "principalChargeBillingTo").read[String]
     principalChargeDueDate                         <- (JsPath \ "principalChargeDueDate").read[String]
-    parentChargeFormalStandoverAmount              <- (JsPath \ "parentFormalStandover").readNullable[BigDecimal]
-    parentChargeInformalStandoverAmount            <- (JsPath \ "parentInformalStandover").readNullable[BigDecimal]
-    penaltyChargeInformalStandoverAmount           <- (JsPath \ "penaltyInformalStandover").readNullable[BigDecimal]
-    informalStandoverDates                         <- (JsPath \ "informalStandoverDates").readNullable[Seq[InformalStandoverDates]].mapEmptySeqToNone
+    parentChargeInformalStandover                  <- (JsPath \ "parentInformalStandover").readNullable[Boolean]
+    penaltyChargeInformalStandover                 <- (JsPath \ "lppInformalStandover").readNullable[Boolean]
     principalChargeLatestClearing                  <- (JsPath \ "principalChargeLatestClearing").readNullable[String]
     timeToPay                                      <- (JsPath \ "timeToPay").readNullable[Seq[TimeToPay]]
     timeToPayForPenaltyCharges <- JsPath.readNullable[TimeToPayForPenaltyCharges].mapEmptyModelToNone(TimeToPayForPenaltyCharges.empty)
@@ -115,10 +111,8 @@ object LatePaymentPenaltyDetail extends JsonUtils {
       principalChargeBillingFrom = principalChargeBillingFrom,
       principalChargeBillingTo = principalChargeBillingTo,
       principalChargeDueDate = principalChargeDueDate,
-      parentChargeFormalStandoverAmount = parentChargeFormalStandoverAmount,
-      parentChargeInformalStandoverAmount = parentChargeInformalStandoverAmount,
-      penaltyChargeInformalStandoverAmount = penaltyChargeInformalStandoverAmount,
-      informalStandoverDates = informalStandoverDates,
+      parentChargeInformalStandover = parentChargeInformalStandover,
+      penaltyChargeInformalStandover = penaltyChargeInformalStandover,
       principalChargeLatestClearing = principalChargeLatestClearing,
       timeToPay = timeToPay,
       timeToPayForPenaltyCharges = timeToPayForPenaltyCharges,
