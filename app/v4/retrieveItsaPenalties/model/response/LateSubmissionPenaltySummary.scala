@@ -24,7 +24,8 @@ case class LateSubmissionPenaltySummary(
     inactivePenaltyPoints: Int,
     periodOfComplianceAchievement: Option[String],
     regimeThreshold: Int,
-    penaltyChargeAmount: BigDecimal
+    penaltyChargeAmount: BigDecimal,
+    penaltyChargeInformalStandover: Option[Boolean]
 )
 
 object LateSubmissionPenaltySummary {
@@ -34,10 +35,9 @@ object LateSubmissionPenaltySummary {
       (JsPath \ "inactivePenaltyPoints").read[Int] and
       (JsPath \ "pocAchievementDate").readNullable[String] and
       (JsPath \ "regimeThreshold").read[Int] and
-      (JsPath \ "penaltyChargeAmount").read[BigDecimal]
+      (JsPath \ "penaltyChargeAmount").read[BigDecimal] and
+      (JsPath \ "lspInformalStandover").readNullable[Boolean]
   )(LateSubmissionPenaltySummary.apply)
 
-  implicit val writes: OWrites[LateSubmissionPenaltySummary] =
-    Json.writes[LateSubmissionPenaltySummary]
-
+  implicit val writes: OWrites[LateSubmissionPenaltySummary] = Json.writes[LateSubmissionPenaltySummary]
 }

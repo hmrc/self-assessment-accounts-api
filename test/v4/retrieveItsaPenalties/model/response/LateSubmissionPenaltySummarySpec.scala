@@ -24,30 +24,31 @@ class LateSubmissionPenaltySummarySpec extends UnitSpec {
 
   val downstreamJson: JsValue = Json.parse(
     """
-        |{
-        |  "activePenaltyPoints": 10,
-        |  "inactivePenaltyPoints": 12,
-        |  "pocAchievementDate": "2025-11-30",
-        |  "regimeThreshold": 10,
-        |  "penaltyChargeAmount": 684.25
-        |}
-        |""".stripMargin
+      |{
+      |  "activePenaltyPoints": 10,
+      |  "inactivePenaltyPoints": 12,
+      |  "pocAchievementDate": "2025-11-30",
+      |  "regimeThreshold": 10,
+      |  "penaltyChargeAmount": 684.25,
+      |  "lspInformalStandover": true
+      |}
+    """.stripMargin
   )
 
   val mtdJson: JsValue = Json.parse(
     """
-        |{
-        |  "activePenaltyPoints": 10,
-        |  "inactivePenaltyPoints": 12,
-        |  "periodOfComplianceAchievement": "2025-11-30",
-        |  "regimeThreshold": 10,
-        |  "penaltyChargeAmount": 684.25
-        |}
-        |""".stripMargin
+      |{
+      |  "activePenaltyPoints": 10,
+      |  "inactivePenaltyPoints": 12,
+      |  "periodOfComplianceAchievement": "2025-11-30",
+      |  "regimeThreshold": 10,
+      |  "penaltyChargeAmount": 684.25,
+      |  "penaltyChargeInformalStandover": true
+      |}
+    """.stripMargin
   )
 
   "LateSubmissionPenaltySummary" should {
-
     "successfully read from valid json" in {
       downstreamJson.as[LateSubmissionPenaltySummary] shouldBe lateSubmissionPenaltySummaryModel
     }
@@ -56,7 +57,7 @@ class LateSubmissionPenaltySummarySpec extends UnitSpec {
       JsObject.empty.validate[LateSubmissionPenaltySummary] shouldBe a[JsError]
     }
 
-    "write to json" in {
+    "successfully write to valid json" in {
       Json.toJson(lateSubmissionPenaltySummaryModel) shouldBe mtdJson
     }
   }

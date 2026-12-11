@@ -57,15 +57,8 @@ class LatePaymentPenaltySpec extends UnitSpec {
       |      "principalChargeBillingFrom": "2024-07-01",
       |      "principalChargeBillingTo": "2024-09-30",
       |      "principalChargeDueDate": "2024-11-07",
-      |      "parentFormalStandover": 1001.45,
-      |      "parentInformalStandover": 99.99,
-      |      "penaltyInformalStandover": 10.01,
-      |      "informalStandoverDates": [
-      |        {
-      |          "informalStandoverStartDate": "2025-01-15",
-      |          "informalStandoverEndDate": "2025-03-15"
-      |        }
-      |      ],
+      |      "parentInformalStandover": true,
+      |      "lppInformalStandover": true,
       |      "principalChargeLatestClearing": "2025-02-15",
       |      "timeToPay": [
       |        {
@@ -120,15 +113,8 @@ class LatePaymentPenaltySpec extends UnitSpec {
       |      "principalChargeBillingFrom": "2024-07-01",
       |      "principalChargeBillingTo": "2024-09-30",
       |      "principalChargeDueDate": "2024-11-07",
-      |      "parentChargeFormalStandoverAmount": 1001.45,
-      |      "parentChargeInformalStandoverAmount": 99.99,
-      |      "penaltyChargeInformalStandoverAmount": 10.01,
-      |      "informalStandoverDates": [
-      |        {
-      |          "startDate": "2025-01-15",
-      |          "endDate": "2025-03-15"
-      |        }
-      |      ],
+      |      "parentChargeInformalStandover": true,
+      |      "penaltyChargeInformalStandover": true,
       |      "principalChargeLatestClearing": "2025-02-15",
       |      "timeToPay": [
       |        {
