@@ -238,7 +238,7 @@
       },
       {{#if (enabled 'r22_charge_classification_docs')}}
       "totalStandoverAmount": {
-        "description": "{{#unless (releasedInProduction 'r22_charge_classification_docs')}}[Test only] {{/unless}}Total formal or informal standover amount related to the document. \r\nThe value must be between -99999999999.99 and 99999999999.99 to 2 decimal places.",
+        "description": "{{#unless (releasedInProduction 'r23_penalties_docs')}}[Test only] {{/unless}}Total formal or informal standover amount related to the document. \r\nThe value must be between -99999999999.99 and 99999999999.99 to 2 decimal places.",
         "type": "number",
         "multipleOf": 0.01,
         "minimum": -99999999999.99,
@@ -246,7 +246,7 @@
         "example": 5009.99
       },
       "collectableAmount": {
-        "description": "{{#unless (releasedInProduction 'r22_charge_classification_docs')}}[Test only] {{/unless}}Outstanding amount remaining to be collected after deducting the standover amount. \r\nThe value must be between -99999999999.99 and 99999999999.99 to 2 decimal places.",
+        "description": "{{#unless (releasedInProduction 'r23_penalties_docs')}}[Test only] {{/unless}}Outstanding amount remaining to be collected after deducting the standover amount. \r\nThe value must be between -99999999999.99 and 99999999999.99 to 2 decimal places.",
         "type": "number",
         "multipleOf": 0.01,
         "minimum": -99999999999.99,
