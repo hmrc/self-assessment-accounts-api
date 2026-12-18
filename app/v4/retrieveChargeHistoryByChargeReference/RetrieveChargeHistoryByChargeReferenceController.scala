@@ -33,7 +33,7 @@ class RetrieveChargeHistoryByChargeReferenceController @Inject() (val authServic
                                                                   service: RetrieveChargeHistoryByChargeReferenceService,
                                                                   auditService: AuditService,
                                                                   cc: ControllerComponents,
-                                                                  idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                                  val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   val endpointName: String = "retrieve-charge-history-by-charge-reference"

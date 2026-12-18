@@ -36,7 +36,7 @@ class CreateOrAmendCodingOutController @Inject() (
     service: CreateOrAmendCodingOutService,
     auditService: AuditService,
     cc: ControllerComponents,
-    idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig, saAccountsConfig: SaAccountsConfig)
+    val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig, saAccountsConfig: SaAccountsConfig)
     extends AuthorisedController(cc)
     with Logging {
 

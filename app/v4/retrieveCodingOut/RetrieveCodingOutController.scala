@@ -33,7 +33,7 @@ class RetrieveCodingOutController @Inject() (
     validatorFactory: RetrieveCodingOutValidatorFactory,
     service: RetrieveCodingOutService,
     cc: ControllerComponents,
-    idGenerator: IdGenerator)(using ec: ExecutionContext, appConfig: AppConfig, saAppConfig: SaAccountsConfig)
+    val idGenerator: IdGenerator)(using ec: ExecutionContext, appConfig: AppConfig, saAppConfig: SaAccountsConfig)
     extends AuthorisedController(cc) {
 
   override val endpointName: String = "retrieve-coding-out"

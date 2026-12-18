@@ -33,7 +33,7 @@ class RetrieveCodingOutStatusController @Inject() (val authService: EnrolmentsAu
                                                    service: RetrieveCodingOutStatusService,
                                                    auditService: AuditService,
                                                    cc: ControllerComponents,
-                                                   idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                   val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   val endpointName: String = "retrieve-coding-out-status"
