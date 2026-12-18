@@ -205,6 +205,7 @@ class CreateOrAmendCodingOutISpec extends IntegrationBaseSpec {
               ))
             )
           )
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
 
         "an empty body is submitted" in new NonTysTest {
@@ -226,6 +227,7 @@ class CreateOrAmendCodingOutISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request.put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

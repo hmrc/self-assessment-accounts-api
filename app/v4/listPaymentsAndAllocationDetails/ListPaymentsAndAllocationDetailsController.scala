@@ -31,7 +31,7 @@ class ListPaymentsAndAllocationDetailsController @Inject() (val authService: Enr
                                                             validatorFactory: ListPaymentsAndAllocationDetailsValidatorFactory,
                                                             service: ListPaymentsAndAllocationDetailsService,
                                                             cc: ControllerComponents,
-                                                            idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                            val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   override val endpointName: String = "list-payments-and-allocation-details"

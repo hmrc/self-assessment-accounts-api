@@ -31,7 +31,7 @@ class RetrieveItsaPenaltiesController @Inject() (val authService: EnrolmentsAuth
                                                  validatorFactory: RetrieveItsaPenaltiesValidatorFactory,
                                                  service: RetrieveItsaPenaltiesService,
                                                  cc: ControllerComponents,
-                                                 idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                 val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   val endpointName: String = "retrieve-itsa-penalties"
