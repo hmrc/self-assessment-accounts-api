@@ -31,7 +31,7 @@ class RetrieveChargeHistoryByTransactionIdController @Inject() (val authService:
                                                                 validatorFactory: RetrieveChargeHistoryByTransactionIdValidatorFactory,
                                                                 service: RetrieveChargeHistoryByTransactionIdService,
                                                                 cc: ControllerComponents,
-                                                                idGenerator: IdGenerator)(using ec: ExecutionContext, appConfig: AppConfig)
+                                                                val idGenerator: IdGenerator)(using ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   val endpointName = "retrieve-charge-history-by-transaction-id"

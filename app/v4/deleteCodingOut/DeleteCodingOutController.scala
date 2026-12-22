@@ -35,7 +35,7 @@ class DeleteCodingOutController @Inject() (
     service: DeleteCodingOutService,
     auditService: AuditService,
     cc: ControllerComponents,
-    idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig, saAccountsConfig: SaAccountsConfig)
+    val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig, saAccountsConfig: SaAccountsConfig)
     extends AuthorisedController(cc) {
 
   override val endpointName: String = "delete-coding-out"

@@ -33,7 +33,7 @@ class OptInToCodingOutController @Inject() (val authService: EnrolmentsAuthServi
                                             service: OptInToCodingOutService,
                                             auditService: AuditService,
                                             cc: ControllerComponents,
-                                            idGenerator: IdGenerator)(using ec: ExecutionContext, appConfig: AppConfig)
+                                            val idGenerator: IdGenerator)(using ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   val endpointName = "opt-in-to-coding-out"

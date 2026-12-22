@@ -31,7 +31,7 @@ class RetrieveBalanceAndTransactionsController @Inject() (val authService: Enrol
                                                           validatorFactory: RetrieveBalanceAndTransactionsValidatorFactory,
                                                           service: RetrieveBalanceAndTransactionsService,
                                                           cc: ControllerComponents,
-                                                          idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                          val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   val endpointName: String = "retrieve-balance-and-transactions"
